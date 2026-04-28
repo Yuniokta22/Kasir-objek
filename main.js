@@ -1,6 +1,9 @@
 // array global untuk menyimpan data barang
 let dataBarang = []
 
+// variabel global untuk menyimpan index barang yang sedang diedit
+let indexEdit = -1
+
 // fungsi format rupiah ke rupiah
 function rupiah(angka) {
   return angka.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
@@ -68,4 +71,76 @@ function bersihkan() {
   document.getElementById('nama').value = ''
   document.getElementById('harga').value = ''
   document.getElementById('qty').value = 1
+  
+  modeSimpan()
+}
+
+// fungsi untuk menghapus item barang
+function hapus(index) {
+  // menghapus item dari array berdasarkan index
+  dataBarang.splice(index, 1)
+  
+  // setelah berhasil dihapus, tambahkan kembali data barang yang tersisa
+  tampilkan()
+}
+
+// fungsi untuk menampilkan data barang yang akan diedit
+// menerima parameter index untuk mengetahui item mana yang akan diedit
+function edit(index) {
+  // ambil data barang yang akan diedit berdasarkan index
+  const barang = dataBarang[index]
+  
+  // tampilkan data barang di form input untuk diedit
+  document.getElementById('nama').value = barang.nama
+  document.getElementById('harga').value = barang.harga
+  document.getElementById('qty').value = barang.qty
+  
+  // simpan index barang yang sedang diedit ke variabel global
+  indexEdit = index
+  
+  modeEdit()
+}
+
+// fungsi untuk menyimpan perubahan data barang yang sudah diedit
+function ubah() {
+  // pastikan ada item yang sedang diedit
+  if (indexEdit == -1) {
+    alert("Tidak ada item yang sedang diedit.")
+    
+    // hentikan fungsi jika tidak ada item yang sedang diedit
+    return
+  }
+  
+  // ambil nilai dari input
+  const nama = document.getElementById('nama').value
+  const harga = Number(document.getElementById('harga').value)
+  const qty = Number(document.getElementById('qty').value)
+  
+  // simpan perubahan data barang ke dalam array berdasarkan index yang sedang diedit
+  dataBarang[indexEdit].nama = nama
+  dataBarang[indexEdit].harga = harga
+  dataBarang[indexEdit].qty = qty
+  
+  // reset index edit setelah perubahan disimpan 
+  indexEdit = -1
+  
+  // bersihkan form setelah mengambil nilai
+  bersihkan()
+  
+  // tampilkan kembali data barang yang sudah diubah
+  tampilkan()
+  
+  modeSimpan()
+}
+
+// fungsu untuk menonaktifkan tombol update dan aktifkan tombol update saat item yang sedang diedit
+function modeEdit() {
+  document.getElementById('tombolTambah').disabled = true
+  document.getElementById('tombolUpdate').disabled = false
+}
+
+// fungsi untuk menonaktifkan tombol update dan aktifkan tombol simpan saat tidak ada item yang sedang diedit
+function modeSimpan() {
+  document.getElementById('tombolTambah').disabled = false
+  document.getElementById('tombolUpdate').disabled = true
 }

@@ -90,12 +90,12 @@ button:disabled {
   font-size: 15px;
 }
 
-.editBtn {
-  background: orange;
+.tombolEdit {
+  background:#73CF64;
   color: white;
 }
 
-.hapusBtn {
+.tombolHapus {
   background: #dc2626;
   color: white;
 }
