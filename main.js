@@ -1,8 +1,19 @@
 // array global untuk menyimpan data barang
-let dataBarang = []
+// ambil data local storage jika ada, jika tidak buat array kosong
+let dataBarang = JSON.parse(localStorage.getItem("KASIR")) || [{
+nama: "Pensil",
+harga: 10000,
+qty: 2
+}]
 
 // variabel global untuk menyimpan index barang yang sedang diedit
 let indexEdit = -1
+
+// fungsi untuk mwnyimpan data barang ke local storage 
+// setiap kali data berubah (simpan, ubah, hapus)
+function simpanKeStorage() {
+  localStorage.setItem("KASIR", JSON.stringify(dataBarang))
+}
 
 // fungsi format rupiah ke rupiah
 function rupiah(angka) {
@@ -25,6 +36,8 @@ function simpan() {
   
   // tambahkan objek barang ke dalam array
   dataBarang.push(barang)
+  
+simpanKeStorage()
   
   // tampilkan data barang 
   tampilkan()
@@ -80,6 +93,8 @@ function hapus(index) {
   // menghapus item dari array berdasarkan index
   dataBarang.splice(index, 1)
   
+  simpanKeStorage()
+  
   // setelah berhasil dihapus, tambahkan kembali data barang yang tersisa
   tampilkan()
 }
@@ -127,6 +142,8 @@ function ubah() {
   // bersihkan form setelah mengambil nilai
   bersihkan()
   
+  simpanKeStorage()
+  
   // tampilkan kembali data barang yang sudah diubah
   tampilkan()
   
@@ -144,3 +161,9 @@ function modeSimpan() {
   document.getElementById('tombolTambah').disabled = false
   document.getElementById('tombolUpdate').disabled = true
 }
+
+simpanKeStorage()
+
+// memanggil fungsi tampilkan untuk menampilkan
+// data barang saat pertama kali halaman dimuat
+tampilkan()
